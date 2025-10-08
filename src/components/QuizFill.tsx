@@ -3,7 +3,8 @@ import Card from "./ui/Card";
 import Button from "./ui/Button";
 import Input from "./ui/Input";
 
-export default function QuizFill({ item, onResult, showRom }) {
+//TODO: Define type
+export default function QuizFill({ item, onResult, showRom }: any) {
   const [val, setVal] = useState("");
   const corrects = [
     item.meaning_id?.toLowerCase(),
@@ -26,7 +27,9 @@ export default function QuizFill({ item, onResult, showRom }) {
       <div className="flex gap-2">
         <Input
           value={val}
-          onChange={(e) => setVal(e.target.value)}
+          onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+            setVal(e.target.value)
+          }
           placeholder="Tulis arti dalam Bahasa Indonesia atau Inggris"
           className="flex-1"
         />

@@ -6,6 +6,16 @@
    ================================= */
 
 /* ----- Base defaults (used before JS runs) ----- */
+
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-border: var(--border);
+}
+
 :root {
   --bg: #e9eef6;
   --surface: #eef3fb;
@@ -48,6 +58,13 @@ html[data-theme="dark"] {
   --muted: #a7b0c6;
   --primary: #7ea2ff;
   --border: #232b37;
+
+  --bg-rgb: 15 19 24;
+  --surface-rgb: 20 25 34;
+  --text-rgb: 233 237 246;
+  --muted-rgb: 167 176 198;
+  --primary-rgb: 126 162 255;
+  --border-rgb: 35 43 55;
 
   --neo-um: 10px 10px 22px rgba(0, 0, 0, 0.55);
   --neo-hi: -10px -10px 22px rgba(255, 255, 255, 0.06);

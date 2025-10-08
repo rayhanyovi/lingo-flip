@@ -26,6 +26,7 @@ import { useTheme } from "@/hooks/useTheme";
 import ThemeToggle from "@/components/ThemeToggle";
 
 export default function AppPatched({ data = [] }) {
+  const [loading, setLoading] = useState<boolean>(true);
   const [level, setLevel] = useState<VocabLevel>("beginner");
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -49,13 +50,13 @@ export default function AppPatched({ data = [] }) {
     }
   }
 
-  React.useEffect(() => {
+  useEffect(() => {
     setIndex(0);
     setFlipped(false);
   }, [level]);
 
   // Fetch cards for the selected level
-  React.useEffect(() => {
+  useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
@@ -63,14 +64,18 @@ export default function AppPatched({ data = [] }) {
         if (!cancelled && Array.isArray(fetched)) {
           setItems(fetched as VocabCard[]);
         }
-      } catch {}
+      } catch {
+      } finally {
+        setLoading(false);
+      }
     })();
+
     return () => {
       cancelled = true;
     };
   }, [level]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (!playing) return;
     const t = setInterval(() => {
       speakNow();
@@ -80,6 +85,7 @@ export default function AppPatched({ data = [] }) {
   }, [playing, cur?.hangul, list.length, settings.ttsRate]);
 
   const fileRef = React.useRef<HTMLInputElement | null>(null);
+
   const onFile = async (f: File) => {
     const text = await f.text();
     const rows = text.split(/\r?\n/);
@@ -242,7 +248,10 @@ export default function AppPatched({ data = [] }) {
         </Card>
 
         {/* CONTENT */}
-        {cur.hangul &&
+        {loading ? (
+          <div className="w-full h-full animate-pulse min-h-80 bg-primary/5 rounded-lg"></div>
+        ) : (
+          cur.hangul &&
           (mode === "cards" ? (
             <FlashCard
               item={cur}
@@ -268,7 +277,10 @@ export default function AppPatched({ data = [] }) {
               }
               showRom={settings.showRom}
             />
-          ))}
+          ))
+        )}
+
+        {}
       </main>
 
       {/* ABOUT */}

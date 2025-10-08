@@ -6,7 +6,8 @@ export default function Button({
   ...props
 }) {
   const base = "neo-btn";
-  const variants = {
+  const variants: any = {
+    //TODO: Define type
     default: "",
     primary: "neo-btn--primary",
   };

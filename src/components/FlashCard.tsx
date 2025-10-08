@@ -5,7 +5,14 @@ import Card from "./ui/Card";
 import Button from "./ui/Button";
 import { FlipHorizontal2, Volume2 } from "lucide-react";
 
-export default function FlashCard({ item, flipped, onFlip, onSpeak, showRom }) {
+//TODO: Define type
+export default function FlashCard({
+  item,
+  flipped,
+  onFlip,
+  onSpeak,
+  showRom,
+}: any) {
   const rom =
     item.romanization ||
     (HangulRomanization?.convert

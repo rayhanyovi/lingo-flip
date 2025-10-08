@@ -2,7 +2,8 @@ import React from "react";
 import Card from "./ui/Card";
 import { X, Info } from "lucide-react";
 
-export default function Modal({ open, onClose, title, children }) {
+//TODO: Define type
+export default function Modal({ open, onClose, title, children }: any) {
   if (!open) return null;
   return (
     <div className="neo-backdrop">

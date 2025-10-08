@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import Card from "./ui/Card";
 import Button from "./ui/Button";
 
-export default function QuizMC({ item, pool, onResult, showRom }) {
+export default function QuizMC({ item, pool, onResult, showRom }: any) {
   const options = useMemo(() => {
     const opts = new Set([
       item.meaning_id || item.meaning_en || "Bahasa Korea",
