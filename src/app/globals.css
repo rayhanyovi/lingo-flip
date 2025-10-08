@@ -1,0 +1,342 @@
+@import "tailwindcss";
+/* ================================
+   Neumorphism Design Tokens
+   - Works for light & dark
+   - Supports: html.dark ... or system prefers-color-scheme
+   ================================= */
+
+/* ----- Base defaults (used before JS runs) ----- */
+:root {
+  --bg: #e9eef6;
+  --surface: #eef3fb;
+  --text: #1c1f28;
+  --muted: #5c6578;
+  --primary: #5b7cfa;
+  --border: #d6deea;
+
+  --neo-um: 10px 10px 22px rgba(0, 0, 0, 0.12);
+  --neo-hi: -10px -10px 22px rgba(255, 255, 255, 0.85);
+  --neo-um-sm: 6px 6px 14px rgba(0, 0, 0, 0.12);
+  --neo-hi-sm: -6px -6px 14px rgba(255, 255, 255, 0.85);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --dur: 160ms;
+}
+
+/* ----- Explicit light choice overrides system prefs ----- */
+html[data-theme="light"] {
+  --bg: #e9eef6;
+  --surface: #eef3fb;
+  --text: #1c1f28;
+  --muted: #5c6578;
+  --primary: #5b7cfa;
+  --border: #d6deea;
+
+  --neo-um: 10px 10px 22px rgba(0, 0, 0, 0.12);
+  --neo-hi: -10px -10px 22px rgba(255, 255, 255, 0.85);
+  --neo-um-sm: 6px 6px 14px rgba(0, 0, 0, 0.12);
+  --neo-hi-sm: -6px -6px 14px rgba(255, 255, 255, 0.85);
+}
+
+/* ----- Explicit dark choice overrides system prefs ----- */
+html[data-theme="dark"] {
+  --bg: #0f1318;
+  --surface: #141922;
+  --text: #e9edf6;
+  --muted: #a7b0c6;
+  --primary: #7ea2ff;
+  --border: #232b37;
+
+  --neo-um: 10px 10px 22px rgba(0, 0, 0, 0.55);
+  --neo-hi: -10px -10px 22px rgba(255, 255, 255, 0.06);
+  --neo-um-sm: 6px 6px 14px rgba(0, 0, 0, 0.55);
+  --neo-hi-sm: -6px -6px 14px rgba(255, 255, 255, 0.06);
+}
+
+/* ----- System mode only: follow prefers-color-scheme ----- */
+html[data-theme="system"] {
+  /* default to light, then darken in media query */
+  --bg: #e9eef6;
+  --surface: #eef3fb;
+  --text: #1c1f28;
+  --muted: #5c6578;
+  --primary: #5b7cfa;
+  --border: #d6deea;
+
+  --neo-um: 10px 10px 22px rgba(0, 0, 0, 0.12);
+  --neo-hi: -10px -10px 22px rgba(255, 255, 255, 0.85);
+  --neo-um-sm: 6px 6px 14px rgba(0, 0, 0, 0.12);
+  --neo-hi-sm: -6px -6px 14px rgba(255, 255, 255, 0.85);
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="system"] {
+    --bg: #0f1318;
+    --surface: #141922;
+    --text: #e9edf6;
+    --muted: #a7b0c6;
+    --primary: #7ea2ff;
+    --border: #232b37;
+
+    --neo-um: 10px 10px 22px rgba(0, 0, 0, 0.55);
+    --neo-hi: -10px -10px 22px rgba(255, 255, 255, 0.06);
+    --neo-um-sm: 6px 6px 14px rgba(0, 0, 0, 0.55);
+    --neo-hi-sm: -6px -6px 14px rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* Force dark via html.dark even if system is light */
+html.dark {
+  --bg: #0f1318 !important;
+  --surface: #141922 !important;
+  --text: #e9edf6 !important;
+  --muted: #a7b0c6 !important;
+  --primary: #7ea2ff !important;
+  --border: #232b37 !important;
+
+  --neo-um: 10px 10px 22px rgba(0, 0, 0, 0.55) !important;
+  --neo-hi: -10px -10px 22px rgba(255, 255, 255, 0.06) !important;
+  --neo-um-sm: 6px 6px 14px rgba(0, 0, 0, 0.55) !important;
+  --neo-hi-sm: -6px -6px 14px rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Base resets */
+html,
+body,
+#__next,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* ================================
+   Neumorphism Utilities
+   ================================= */
+
+.neo-surface {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--neo-um), var(--neo-hi);
+  transition: transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease), background var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.neo-surface-sm {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--neo-um-sm), var(--neo-hi-sm);
+  transition: transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease), background var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.neo-pressed {
+  background: var(--surface);
+  border-radius: inherit;
+  box-shadow: inset var(--neo-um-sm), inset var(--neo-hi-sm);
+}
+
+.neo-border {
+  /* optional hairline border for definition */
+  border: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+}
+
+/* Buttons */
+.neo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  box-shadow: var(--neo-um-sm), var(--neo-hi-sm);
+  transition: transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease), background var(--dur) var(--ease),
+    color var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.neo-btn:hover {
+  box-shadow: var(--neo-um), var(--neo-hi);
+  transform: translateY(-1px);
+}
+.neo-btn:active {
+  box-shadow: inset var(--neo-um-sm), inset var(--neo-hi-sm);
+  transform: translateY(0);
+}
+.neo-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Primary accent state without breaking neu look */
+.neo-btn--primary {
+  /* subtle gradient sheen on top of surface color */
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--primary) 12%, var(--surface)),
+    var(--surface)
+  );
+  color: var(--text);
+}
+
+/* Inputs */
+.neo-input,
+.neo-select,
+.neo-textarea {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.9rem;
+  box-shadow: inset var(--neo-um-sm), inset var(--neo-hi-sm);
+  outline: none;
+  transition: box-shadow var(--dur) var(--ease),
+    background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.neo-input::placeholder,
+.neo-textarea::placeholder {
+  color: var(--muted);
+}
+.neo-input:focus,
+.neo-select:focus,
+.neo-textarea:focus {
+  /* add a soft outer halo on focus to stand out */
+  box-shadow: inset var(--neo-um-sm), inset var(--neo-hi-sm),
+    0 0 0 4px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+/* Icon button (e.g., close in modal) */
+.neo-iconbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--neo-um-sm), var(--neo-hi-sm);
+  border: none;
+  color: var(--text);
+  transition: transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.neo-iconbtn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--neo-um), var(--neo-hi);
+}
+.neo-iconbtn:active {
+  box-shadow: inset var(--neo-um-sm), inset var(--neo-hi-sm);
+}
+
+/* Modal chrome */
+.neo-backdrop {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 20%, #000 60%);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.neo-modal {
+  width: min(680px, 92vw);
+  border-radius: var(--radius-lg);
+}
+
+/* Simple typography helpers for content inside cards */
+.prose {
+  color: var(--text);
+}
+.prose a {
+  color: var(--primary);
+}
+
+/* ===== Toggle (neumorphism) ===== */
+.toggle-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  border-radius: 0.5em;
+  padding: 0.125em;
+  background-image: linear-gradient(to bottom, #d5d5d5, #e8e8e8);
+  box-shadow: 0 1px 1px rgb(255 255 255 / 0.6);
+  /* resize for demo */
+  font-size: 1.5em;
+}
+
+.toggle-checkbox {
+  appearance: none;
+  position: absolute;
+  z-index: 1;
+  border-radius: inherit;
+  width: 100%;
+  height: 100%;
+  /* fix em sizing */
+  font: inherit;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.toggle-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  border-radius: 0.375em;
+  width: 3em;
+  height: 1.5em;
+  background-color: #e8e8e8;
+  box-shadow: inset 0 0 0.0625em 0.125em rgb(255 255 255 / 0.2),
+    inset 0 0.0625em 0.125em rgb(0 0 0 / 0.4);
+  transition: background-color 0.4s linear;
+}
+
+.toggle-checkbox:checked + .toggle-container {
+  background-color: #f3b519;
+}
+
+.toggle-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  left: 0.0625em;
+  border-radius: 0.3125em;
+  width: 1.375em;
+  height: 1.375em;
+  background-color: #e8e8e8;
+  box-shadow: inset 0 -0.0625em 0.0625em 0.125em rgb(0 0 0 / 0.1),
+    inset 0 -0.125em 0.0625em rgb(0 0 0 / 0.2),
+    inset 0 0.1875em 0.0625em rgb(255 255 255 / 0.3),
+    0 0.125em 0.125em rgb(0 0 0 / 0.5);
+  transition: left 0.4s;
+}
+
+.toggle-checkbox:checked + .toggle-container > .toggle-button {
+  left: 1.5625em;
+}
+
+.toggle-button-circles-container {
+  display: grid;
+  grid-template-columns: repeat(3, min-content);
+  gap: 0.125em;
+  position: absolute;
+  margin: 0 auto;
+}
+
+.toggle-button-circle {
+  border-radius: 50%;
+  width: 0.125em;
+  height: 0.125em;
+  background-image: radial-gradient(circle at 50% 0, #f5f5f5, #c4c4c4);
+}
