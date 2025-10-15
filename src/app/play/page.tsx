@@ -24,6 +24,7 @@ import { getCards } from "@/lib/handlers/card/card";
 import type { VocabCard, VocabLevel } from "@/types";
 import { useTheme } from "@/hooks/useTheme";
 import ThemeToggle from "@/components/ThemeToggle";
+import TopBar from "@/components/TopBar";
 
 export default function AppPatched({ data = [] }) {
   const [loading, setLoading] = useState<boolean>(true);
@@ -84,8 +85,6 @@ export default function AppPatched({ data = [] }) {
     return () => clearInterval(t);
   }, [playing, cur?.hangul, list.length, settings.ttsRate]);
 
-  const fileRef = React.useRef<HTMLInputElement | null>(null);
-
   const onFile = async (f: File) => {
     const text = await f.text();
     const rows = text.split(/\r?\n/);
@@ -132,49 +131,13 @@ export default function AppPatched({ data = [] }) {
 
   return (
     <div className="min-h-screen">
-      {/* HEADER */}
-      <header className="sticky top-0 z-20 px-4">
-        <div className="neo-surface neo-border max-w-6xl mx-auto my-3 px-4 py-3 rounded-[var(--radius-lg)]">
-          <div className="flex flex-col lg:flex-row items-center gap-3">
-            <div className="flex items-center gap-2">
-              <div className="neo-iconbtn" aria-hidden>
-                <BookOpen size={18} />
-              </div>
-              <div className="font-semibold">Korean Flashcards</div>
-            </div>
-
-            <div className="ml-auto flex items-center gap-2">
-              <Button onClick={() => setShowAbout(true)} className="!px-3">
-                <Info size={16} />
-                About
-              </Button>
-              <Button onClick={() => setShowSettings(true)} className="!px-3">
-                <Settings size={16} />
-                Settings
-              </Button>
-              <Button
-                onClick={() => fileRef.current?.click()}
-                className="!px-3"
-              >
-                <Upload size={16} />
-                Import CSV/JSON
-              </Button>
-              <input
-                ref={fileRef}
-                type="file"
-                accept=".csv,.json"
-                hidden
-                onChange={(e) =>
-                  e.target.files?.[0] && onFile(e.target.files[0])
-                }
-              />
-
-              <ThemeToggle />
-            </div>
-          </div>
-        </div>
-      </header>
-
+      <TopBar
+        showAbout={showAbout}
+        setShowAbout={setShowAbout}
+        showSettings={showSettings}
+        setShowSettings={setShowSettings}
+        onFile={onFile}
+      />
       {/* MAIN */}
       <main className="max-w-6xl mx-auto px-4 pb-10 space-y-6">
         {/* CONTROL BAR */}
