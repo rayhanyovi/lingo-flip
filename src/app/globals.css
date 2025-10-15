@@ -264,8 +264,11 @@ body {
   display: grid;
   place-items: center;
   padding: 1rem;
+  z-index: 100; /* above drawer (z-50) and header (z-20) */
 }
 .neo-modal {
+  background: var(--surface);
+  padding: 1rem 2rem;
   width: min(680px, 92vw);
   border-radius: var(--radius-lg);
 }

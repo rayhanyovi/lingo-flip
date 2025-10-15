@@ -222,6 +222,11 @@ export default function AppPatched({ data = [] }) {
               onFlip={() => setFlipped((f) => !f)}
               onSpeak={speakNow}
               showRom={settings.showRom}
+              onSwipeNext={() => {
+                setFlipped(false);
+                setIndex((i) => (i + 1) % Math.max(1, list.length));
+              }}
+              key={cur?.id || `${level}-${index}`}
             />
           ) : mode === "quiz-mc" ? (
             <QuizMC
@@ -251,6 +256,7 @@ export default function AppPatched({ data = [] }) {
         open={showAbout}
         onClose={() => setShowAbout(false)}
         title="About & Licenses"
+        className="!z-50"
       >
         <p>
           Kosakata Intermediate/Advanced bisa diambil dari daftar frekuensi

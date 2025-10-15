@@ -1,17 +1,38 @@
+"use client";
+
 import React from "react";
-import Card from "./ui/Card";
+import * as ReactDOM from "react-dom";
 import { X, Info } from "lucide-react";
 
-//TODO: Define type
-export default function Modal({ open, onClose, title, children }: any) {
+type ModalProps = {
+  open: boolean;
+  onClose: () => void;
+  title: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+};
+
+export default function Modal({
+  open,
+  onClose,
+  title,
+  children,
+  className,
+}: ModalProps) {
   if (!open) return null;
-  return (
-    <div className="neo-backdrop">
-      <Card className="neo-modal relative">
+
+  const modalContent = (
+    <div
+      className={`neo-backdrop ${className}`}
+      role="dialog"
+      aria-modal="true"
+    >
+      <div className="neo-modal relative">
         <button
           aria-label="Close"
           onClick={onClose}
           className="neo-iconbtn absolute top-3 right-3"
+          type="button"
         >
           <X size={18} />
         </button>
@@ -20,7 +41,12 @@ export default function Modal({ open, onClose, title, children }: any) {
           <div className="font-semibold">{title}</div>
         </div>
         <div className="prose prose-sm max-w-none">{children}</div>
-      </Card>
+      </div>
     </div>
   );
+
+  // Render in a portal to avoid parent stacking contexts (e.g., Drawer/header)
+  return typeof window !== "undefined" && document?.body
+    ? ReactDOM.createPortal(modalContent, document.body)
+    : modalContent;
 }

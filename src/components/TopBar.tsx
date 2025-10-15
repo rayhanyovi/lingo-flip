@@ -65,7 +65,7 @@ export default function TopBar({
         <header className="sticky top-0 z-20 px-4">
           <div className="neo-surface neo-border max-w-6xl mx-auto my-3 px-4 py-3 rounded-[var(--radius-lg)]">
             <div className="flex items-center gap-3">
-              <div className="font-semibold">Korean Flashcards</div>
+              <div className="font-semibold">Lingo Flip!</div>
               <div className="ml-auto md:hidden">
                 <Button
                   onClick={() => setOpen(true)}
@@ -134,12 +134,20 @@ const TopBarContent = ({
   actions,
   isMobile,
 }: TopBarContentProps) => {
-  // unified onClick handlers based on array
+  // Final click handlers ready to be used directly (unified to 3-arg shape)
   const actionHandlers = {
-    about: () => actions[0].onClick(setShowAbout, setShowSettings, fileRef),
-    settings: () => actions[1].onClick(setShowAbout, setShowSettings, fileRef),
-    import: () => actions[2].onClick(setShowAbout, setShowSettings, fileRef),
-  };
+    about: actions[0].onClick(
+      setShowAbout as any,
+      undefined as any,
+      undefined as any
+    ),
+    settings: actions[1].onClick(
+      undefined as any,
+      setShowSettings as any,
+      undefined as any
+    ),
+    import: actions[2].onClick(undefined as any, undefined as any, fileRef),
+  } as const;
 
   return (
     <>
@@ -148,7 +156,7 @@ const TopBarContent = ({
           return isMobile ? (
             <span key={act.key}>
               <div
-                onClick={actionHandlers[act.key]}
+                onClick={actionHandlers[act.key as keyof typeof actionHandlers]}
                 className="!px-3 flex flex-row items-center gap-3 py-2 border-b border-b-[color:var(--border)]"
               >
                 {act.icon}
@@ -169,7 +177,10 @@ const TopBarContent = ({
             </span>
           ) : (
             <span key={act.key}>
-              <Button onClick={actionHandlers[act.key]} className="!px-3">
+              <Button
+                onClick={actionHandlers[act.key as keyof typeof actionHandlers]}
+                className="!px-3"
+              >
                 {act.icon}
                 {act.label}
               </Button>
@@ -190,14 +201,7 @@ const TopBarContent = ({
           return isMobile ? (
             <div
               key={act.key}
-              onClick={() => {
-                const handler =
-                  actionHandlers[act.key as keyof typeof actionHandlers];
-                if (typeof handler === "function") {
-                  alert("WAK");
-                  handler();
-                }
-              }}
+              onClick={actionHandlers[act.key as keyof typeof actionHandlers]}
               className="!px-3 flex flex-row items-center gap-3 py-2 border-b border-b-[color:var(--border)]"
             >
               {act.icon}
@@ -206,13 +210,7 @@ const TopBarContent = ({
           ) : (
             <Button
               key={act.key}
-              onClick={() => {
-                const handler =
-                  actionHandlers[act.key as keyof typeof actionHandlers];
-                if (typeof handler === "function") {
-                  handler();
-                }
-              }}
+              onClick={actionHandlers[act.key as keyof typeof actionHandlers]}
               className="!px-3"
             >
               {act.icon}
